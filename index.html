@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Doraemon – Die Suche nach dem verlorenen Gadget | Lektion 19</title>
+<style>
+:root{
+  --blue:#0b89db; --blue2:#075ca8; --cyan:#dff6ff; --red:#ee3d47; --yellow:#ffd53d;
+  --ink:#15324a; --paper:#fffef8; --green:#25ad70; --orange:#ff9d3b; --purple:#7458d8;
+  --shadow:0 16px 40px rgba(12,48,75,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:
+radial-gradient(circle at 15% 10%,rgba(255,255,255,.95) 0 5%,transparent 20%),
+linear-gradient(145deg,#dff6ff,#fef7d6 56%,#ffdfe4);min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+.hidden{display:none!important}
+a{color:var(--blue2)}
+#app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:2px solid rgba(11,137,219,.12)}
+.brand{font-weight:950;letter-spacing:.2px;color:var(--blue2);white-space:nowrap}.brand b{color:var(--red)}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:7px 11px;border-radius:999px;background:#fff;border:2px solid #e2eef5;font-weight:850;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.pill.red{border-color:#ffd1d4}.pill.gold{border-color:#ffe788}.pill.blue{border-color:#b7e4ff}.pill.green{border-color:#c8efd8}
+.iconbtn{border:0;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.06);cursor:pointer}.iconbtn:hover{transform:translateY(-1px)}
+.screen{width:min(1220px,94vw);margin:0 auto;padding:28px 0 42px}
+.hero{display:grid;grid-template-columns:1.18fr .82fr;gap:28px;align-items:center;min-height:72vh}
+.logoLine{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;background:#fff;border-radius:999px;border:2px solid #b9e6ff;font-weight:900;color:var(--blue2);box-shadow:var(--shadow)}
+h1{font-size:clamp(30px,4.2vw,52px);line-height:.94;margin:18px 0 14px;letter-spacing:-2px;color:#083f70;white-space:nowrap}.red{color:var(--red)} .yellow{color:#cf8d00}
+.lead{font-size:clamp(17px,2vw,23px);line-height:1.55;max-width:720px}
+.story{background:rgba(255,255,255,.78);border:2px solid #fff;border-radius:24px;padding:18px 20px;box-shadow:var(--shadow);margin:18px 0}.story strong{color:var(--red)}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:16px;padding:14px 20px;font-weight:950;cursor:pointer;box-shadow:0 9px 0 rgba(0,0,0,.09);transition:.15s transform,.15s box-shadow}.btn:active{transform:translateY(6px);box-shadow:0 3px 0 rgba(0,0,0,.09)}.btn.primary{background:linear-gradient(#20a7f3,#0878c2);color:white}.btn.secondary{background:#fff;color:var(--ink);border:2px solid #dbeaf3}.btn.warn{background:linear-gradient(#ffbf42,#ff9838);color:#3d2b00}.btn.good{background:linear-gradient(#34c789,#199e66);color:white}.btn.purple{background:linear-gradient(#8b70ff,#6f56d5);color:#fff}
+.heroArt{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center}.bubble{width:min(390px,78vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0 28%,#b7ecff 29% 61%,#66c9f4 62% 100%);box-shadow:inset 0 -24px 0 rgba(0,0,0,.06),var(--shadow);border:10px solid white;display:flex;align-items:center;justify-content:center;position:relative}.bubble img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.15))}.cloth{position:absolute;right:2%;bottom:10%;font-size:88px;transform:rotate(-10deg);filter:drop-shadow(0 10px 5px rgba(0,0,0,.18));animation:float 2.3s ease-in-out infinite}.spark{position:absolute;font-size:35px;animation:twinkle 1.6s ease-in-out infinite}.s1{top:12%;right:12%}.s2{bottom:22%;left:6%;animation-delay:.6s}.s3{top:25%;left:8%;animation-delay:1s}@keyframes float{50%{transform:rotate(6deg) translateY(-12px)}}@keyframes twinkle{50%{transform:scale(1.4);opacity:.45}}
+.modeCard,.reviewCard,.setupCard{margin-top:16px;background:rgba(255,255,255,.84);border:2px solid #fff;border-radius:24px;padding:16px 18px;box-shadow:var(--shadow)}
+.modeCard h3,.reviewCard h3,.setupCard h3{margin:0 0 10px;font-size:20px}.mini{font-size:14px;opacity:.8}
+.switch{display:flex;gap:4px;background:#eaf5fb;border-radius:14px;padding:4px;flex-wrap:wrap}.switch button{border:0;background:transparent;padding:9px 12px;border-radius:11px;font-weight:900;cursor:pointer}.switch button.active{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.08);color:var(--blue2)}
+.profileGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:900;font-size:14px}.field input,.field textarea{border:2px solid #d6e7f1;border-radius:14px;padding:11px 12px;background:#fff}.field textarea{min-height:76px;resize:vertical}
+.profileBox{display:grid;gap:10px}.reviewGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.reviewItem{background:#f5fbff;border:2px solid #dceffa;border-radius:16px;padding:12px}.reviewItem b{color:var(--blue2)}
+.mapTitle{text-align:center;margin:0 0 8px;font-size:clamp(30px,4vw,48px)}.mapSub{text-align:center;margin:0 auto 24px;max-width:760px;font-size:18px;opacity:.85}.map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:34px 12px 14px}.map:before{content:"";position:absolute;left:8%;right:8%;top:50%;height:8px;border-radius:999px;background:repeating-linear-gradient(90deg,#c3e8fa 0 26px,#fff 26px 40px);z-index:0}.node{position:relative;z-index:2;border:0;border-radius:24px;background:white;padding:18px 10px;min-height:200px;box-shadow:var(--shadow);cursor:pointer;border:3px solid transparent;transition:.18s}.node:hover:not(:disabled){transform:translateY(-6px) rotate(-.6deg);border-color:#aee4ff}.node:disabled{filter:grayscale(.8);opacity:.55;cursor:not-allowed}.node.done{border-color:#8de5ba;background:#f2fff8}.node.current{border-color:#ffd861;animation:pulse 1.8s infinite}.node .big{font-size:54px;display:block;margin:5px auto}.node h3{margin:8px 0 5px;font-size:18px}.node p{margin:0;font-size:14px;opacity:.75;line-height:1.4}.badge{position:absolute;right:8px;top:8px;background:#edf8ff;border-radius:999px;padding:5px 8px;font-size:12px;font-weight:900}.mapActions{text-align:center;margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gameGrid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}.side{background:rgba(255,255,255,.86);border-radius:24px;padding:16px;box-shadow:var(--shadow);position:sticky;top:74px}.characterBox{min-height:250px;border-radius:20px;background:linear-gradient(145deg,#dff6ff,#fff 50%,#fff0b9);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border:2px solid #fff}.characterBox img{width:85%;height:240px;object-fit:contain;filter:drop-shadow(0 10px 9px rgba(0,0,0,.16))}.characterBox img.cutout,.picChoice img.cutout{mix-blend-mode:multiply;transform:scale(1.06)}
+.charEmoji{font-size:130px;line-height:1;padding-bottom:34px}.nameTag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:7px 13px;font-weight:950;box-shadow:0 3px 12px rgba(0,0,0,.12);white-space:nowrap}.dialogue{margin-top:12px;background:#fff;border-radius:18px;padding:14px;line-height:1.45;min-height:92px;border:2px solid #e7f3f8;position:relative}.dialogue:before{content:"";position:absolute;top:-10px;left:32px;border:10px solid transparent;border-bottom-color:#fff;border-top:0}.dialogue b{color:var(--blue2)}
+.missionPanel{background:rgba(255,255,255,.93);border-radius:26px;padding:22px;box-shadow:var(--shadow);min-height:620px;border:3px solid white}.missionHead{display:flex;align-items:flex-start;gap:12px;border-bottom:2px dashed #d7eaf5;padding-bottom:14px}.missionIcon{font-size:42px}.missionHead h2{margin:0;font-size:clamp(25px,3vw,36px)}.missionHead p{margin:4px 0 0;opacity:.72}.qtop{display:flex;align-items:center;gap:10px;margin-top:18px}.progress{height:13px;background:#e8f2f7;border-radius:999px;overflow:hidden;flex:1}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#38c6ee);width:0;transition:.3s}.qnum{font-weight:900;font-size:13px;white-space:nowrap}.question{font-size:clamp(22px,3vw,34px);line-height:1.28;font-weight:950;margin:25px 0 18px}
+.hintToggle{margin-bottom:15px}.hintBtn{border:2px solid #bfe8fb;background:#fff;border-radius:12px;padding:10px 14px;font-weight:900;cursor:pointer;color:var(--blue2);box-shadow:0 3px 10px rgba(0,0,0,.04)}.hintBtn:hover{transform:translateY(-1px)}.hint{font-size:15px;background:#f5fbff;border-left:5px solid #79d0f8;padding:10px 12px;border-radius:10px;margin-top:10px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{border:3px solid #e0edf4;background:#fff;border-radius:18px;padding:15px;text-align:left;font-weight:850;cursor:pointer;min-height:62px;transition:.12s;display:flex;gap:10px;align-items:center}.answer:hover{border-color:#76cffa;transform:translateY(-2px)}.answer .key{flex:none;width:30px;height:30px;border-radius:10px;background:#edf7fc;display:grid;place-items:center;font-size:13px}.answer.correct{border-color:#39bf7f;background:#ecfff6}.answer.wrong{border-color:#f05d66;background:#fff1f2}.answer.disabled{pointer-events:none}
+.feedback{margin-top:16px;border-radius:17px;padding:14px 16px;font-weight:800;line-height:1.45;display:none}.feedback.show{display:block}.feedback.ok{background:#e9fff4;border:2px solid #8be1b7}.feedback.no{background:#fff0f1;border:2px solid #ffb6bb}.nextRow{display:flex;justify-content:flex-end;margin-top:15px}
+.pictureChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.picChoice{border:3px solid #e0edf4;background:#fff;border-radius:18px;padding:10px;cursor:pointer;font-weight:900}.picChoice img{width:100%;height:150px;object-fit:contain;border-radius:12px;background:#eefaff}.picChoice .ph{height:150px;border-radius:12px;display:grid;place-items:center;font-size:78px;background:linear-gradient(145deg,#fff4c9,#f0e6ff)}.picChoice:hover{border-color:#76cffa}.picChoice.correct{border-color:#39bf7f;background:#effff7}.picChoice.wrong{border-color:#f05d66;background:#fff2f3}
+.memoryStrip{display:flex;gap:6px;justify-content:center;margin-top:12px}.mem{width:36px;height:30px;border-radius:7px;background:#e7eff4;border:2px dashed #bacad4;display:grid;place-items:center}.mem.got{background:#ee3d47;border:2px solid #a6131b;transform:rotate(-4deg);color:white;box-shadow:0 3px 8px rgba(238,61,71,.25)}
+.teacher{margin-top:16px;background:#fffaf0;border-radius:18px;padding:14px;border:2px dashed #f1d38c}
+.bonusPanel{margin-top:20px;background:rgba(255,255,255,.84);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.bonusPanel h3{margin-top:0}.bonusLinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bonusCard{background:#f8fcff;border:2px solid #dcecf7;border-radius:18px;padding:14px;line-height:1.45}.bonusCard b{color:var(--blue2)}
+.overlay{position:fixed;inset:0;z-index:99;background:rgba(5,31,50,.72);display:grid;place-items:center;padding:20px;backdrop-filter:blur(7px)}.modal{width:min(760px,94vw);max-height:88vh;overflow:auto;background:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.35);text-align:center;position:relative}.modal .huge{font-size:92px}.modal h2{font-size:36px;margin:4px 0 10px}.modal p{font-size:18px;line-height:1.55}.clues{text-align:left;display:grid;gap:8px;margin:16px 0}.clue{background:#f4fbff;border:2px solid #d9edf9;border-radius:16px;padding:12px 14px}.honorWrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;text-align:left}.honorCard{background:#fffaf1;border:2px solid #f0d28f;border-radius:18px;padding:14px}.honorCard h4{margin:0 0 8px}.blanketArt{width:min(280px,72vw);display:block;margin:10px auto 18px;filter:drop-shadow(0 16px 16px rgba(0,0,0,.15))}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;opacity:.95;animation:fall 2.1s linear forwards;z-index:120}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:1}}
+@keyframes pulse{50%{transform:translateY(-3px) scale(1.02)}}
+@media (max-width:980px){.hero,.gameGrid,.profileGrid,.reviewGrid,.bonusLinks,.honorWrap{grid-template-columns:1fr}.map{grid-template-columns:repeat(2,1fr)}.side{position:static}.pictureChoices{grid-template-columns:repeat(2,1fr)}.answers{grid-template-columns:1fr}}
+@media (max-width:640px){.map{grid-template-columns:1fr}.pictureChoices{grid-template-columns:1fr}.topbar{padding:10px 10px}.screen{width:min(96vw,1220px)}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar hidden" id="topbar">
+    <div class="brand">Doraemon <b>·</b> Die Suche nach dem Gadget</div>
+    <button class="iconbtn" id="homeBtn" title="Zur Karte">🗺️</button>
+    <div class="stats">
+      <div class="pill gold" id="scorePill">⭐ 0</div>
+      <div class="pill red" id="lifePill">❤️❤️❤️</div>
+      <div class="pill blue" id="memPill">🧩 0/4</div>
+      <div class="pill green" id="playerPill">👤</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="startScreen" class="screen">
+      <div class="hero">
+        <div>
+          <div class="logoLine">🟥 DORAEMON · DIE SUCHE NACH DEM GADGET · LEKTION 19</div>
+          <h1>DAS VERLORENE <span class="red">GADGET</span></h1>
+          <p class="lead">Sammelt zusammen mit Doraemon, Nobita und den anderen <b>4 Erinnerungsstücke</b>, um das verlorene <b>Gadget</b> wiederzufinden.</p>
+
+          <div class="modeCard">
+            <h3>🎯 Spielmodus wählen</h3>
+            <div class="switch" id="modeSwitch">
+              <button class="active" data-mode="single">👤 Einzelspiel</button>
+              <button data-mode="teams">🏁 Teamspiel</button>
+            </div>
+          </div>
+
+          <div class="setupCard">
+            <h3>📝 Namen eingeben</h3>
+            <div id="singlePanel" class="profileBox">
+              <div class="field"><label for="singleName">Dein Name</label><input id="singleName" placeholder="z. B. Minh Anh"></div>
+            </div>
+            <div id="teamsPanel" class="profileBox hidden">
+              <div class="profileGrid">
+                <div class="field"><label for="teamAName">Name von Team 1</label><input id="teamAName" placeholder="z. B. Blaue Katzen"></div>
+                <div class="field"><label for="teamBName">Name von Team 2</label><input id="teamBName" placeholder="z. B. Rote Sterne"></div>
+                <div class="field"><label for="teamAMembers">Mitglieder von Team 1</label><textarea id="teamAMembers" placeholder="z. B. An, Binh, Chi"></textarea></div>
+                <div class="field"><label for="teamBMembers">Mitglieder von Team 2</label><textarea id="teamBMembers" placeholder="z. B. An, Binh, Chi"></textarea></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctaRow">
+            <button class="btn primary" id="startBtn">SUCHE STARTEN →</button>
+            <button class="btn secondary" id="howBtn">SPIELREGELN</button>
+          </div>
+        </div>
+
+        <div class="heroArt">
+          <div class="bubble"><img src="https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image001-155861287632990508167.png" alt="Doraemon"><div class="cloth">🟥</div></div>
+          <div class="spark s1">✨</div><div class="spark s2">⭐</div><div class="spark s3">💫</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="screen hidden">
+      <h2 class="mapTitle">🗺️ MISSIONSKARTE</h2>
+      <p class="mapSub">Schließe jede Mission ab, um den nächsten Ort freizuschalten und alle 4 Erinnerungsstücke zu sammeln.</p>
+      <div class="map" id="mapNodes"></div>
+      <div class="mapActions">
+        <button class="btn secondary" id="resetBtn">↻ Neu starten</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="gameGrid">
+        <section class="missionPanel">
+          <div class="missionHead"><div class="missionIcon" id="missionIcon">🔎</div><div><h2 id="missionTitle">Mission</h2></div></div>
+          <div class="qtop"><div class="progress"><i id="qProgress"></i></div><span class="qnum" id="qNum">1/4</span></div>
+          <div class="question" id="question"></div>
+          <div class="hintToggle hidden" id="hintWrap"><button type="button" class="hintBtn" id="hintToggleBtn" aria-expanded="false">💡 Hinweis</button><div class="hint hidden" id="hint"></div></div>
+          <div id="answerArea"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="nextRow"><button class="btn primary hidden" id="nextBtn">WEITER →</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay hidden" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>
+const BLANKET_SVG='data:image/svg+xml;utf8,'+encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff6f7d"/>
+      <stop offset="1" stop-color="#d81d2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="250" fill="none"/>
+  <path d="M55 62h250c12 0 22 10 22 22v82c0 12-10 22-22 22H55c-12 0-22-10-22-22V84c0-12 10-22 22-22z" fill="url(#g)" stroke="#961220" stroke-width="7" rx="18"/>
+  <path d="M55 62l28 20 28-20 28 20 28-20 28 20 28-20 28 20 28-20 28 20V58H55z" fill="#ffb3be" opacity=".92"/>
+  <path d="M60 148c28 16 54 11 81-4 26-15 52-17 79 0 27 17 52 17 80 0" fill="none" stroke="#ffd8dd" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="84" cy="117" r="9" fill="#fff2f4"/>
+  <circle cx="140" cy="105" r="9" fill="#fff2f4"/>
+  <circle cx="198" cy="123" r="9" fill="#fff2f4"/>
+  <circle cx="254" cy="107" r="9" fill="#fff2f4"/>
+  <circle cx="302" cy="126" r="9" fill="#fff2f4"/>
+  <text x="180" y="220" text-anchor="middle" font-size="26" font-family="Arial" font-weight="700" fill="#8c0f1c">Zeitdecke</text>
+</svg>`);
+
+const ASSETS={
+  dora:{src:'https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image001-155861287632990508167.png'},
+  nobi:{src:'https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image002-15586128974481023278688.png',cutout:true,label:'Nobita'},
+  shiz:{src:'https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image003-15586129139862080376854.png',label:'Shizuka'},
+  suneo:{src:'https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image006-15586129276981915534469.png',label:'Suneo'},
+  gian:{src:'https://sohanews.sohacdn.com/thumb_w/660/2019/5/23/image008-15586129382691677063185.png',cutout:true,label:'Chaien'}
+};
+
+const missions=[
+  {id:0,icon:'🔎',title:'Mission 1 – Wer ist das?',desc:'Aussehen und Charakter · von leicht bis schwer',place:'Nobitas Zimmer',guide:'Doraemon',img:'dora',questions:[
+    {type:'picture',q:'Welche Figur passt? „Er hat kurze schwarze Haare. Er ist schlank. Er trägt eine Brille.“',hint:'Nhân vật nào phù hợp? <b>schlank</b> = mảnh/thon, <b>eine Brille tragen</b> = đeo kính.',opts:[['Nobita','nobi'],['Chaien','gian'],['Shizuka','shiz'],['Suneo','suneo']],a:0},
+    {type:'picture',q:'Welche Figur passt? „Sie hat Zöpfe und sieht freundlich aus.“',hint:'Nhân vật nào phù hợp? <b>Zöpfe</b> = bím tóc, <b>freundlich</b> = thân thiện.',opts:[['Shizuka','shiz'],['Nobita','nobi'],['Suneo','suneo'],['Chaien','gian']],a:0},
+    {q:'Was ist richtig?',hint:'Chọn câu đúng. <b>der Bart</b> = bộ râu. Với danh từ chỉ đặc điểm ngoại hình thường dùng <b>haben</b>.',opts:['Er hat einen Bart.','Er ist einen Bart.','Er sieht einen Bart aus.','Er war einen Bart.'],a:0},
+    {q:'Nobita vergisst oft die Hausaufgaben. Er ist eher ...',hint:'Nobita thường quên bài tập về nhà. <b>fleißig</b> = chăm chỉ, <b>faul</b> = lười, <b>ordentlich</b> = ngăn nắp, <b>geduldig</b> = kiên nhẫn.',opts:['fleißig','faul','ordentlich','geduldig'],a:1},
+    {q:'Welche Beschreibung passt zu Suneo?',hint:'Mô tả nào phù hợp với Suneo? <b>spitzer Mund</b> = miệng nhọn, <b>stolz</b> = tự hào/kiêu, <b>ruhig</b> = điềm tĩnh.',opts:['Er hat einen spitzen Mund und ist oft stolz.','Er hat zwei Zöpfe und ist ruhig.','Er ist rund und hat einen Beutel.','Er hat eine Brille und ist sehr fleißig.'],a:0},
+    {q:'Welche Figur ist groß, stark und manchmal laut, aber hilfsbereit?',hint:'Nhân vật nào cao/to, khỏe, đôi khi ồn ào nhưng hay giúp đỡ? <b>stark</b> = khỏe, <b>laut</b> = ồn, <b>hilfsbereit</b> = hay giúp đỡ.',opts:['Nobita','Doraemon','Chaien','Shizuka'],a:2},
+    {q:'Was ist richtig?',hint:'Chọn câu đúng. <b>lange Haare</b> đi với <b>haben</b>; tính từ <b>nett</b> có thể đi với <b>aussehen</b>.',opts:['Sie hat lange Haare und sieht nett aus.','Sie ist lange Haare und hat nett aus.','Sie sieht lange Haare und ist nett aus.','Sie hat nett und sieht lange Haare aus.'],a:0},
+    {q:'Wer ist eher sympathisch und sehr klug?',hint:'Ai khá dễ mến và rất thông minh? <b>sympathisch</b> = dễ mến, <b>klug</b> = thông minh.',opts:['Dekisugi','Chaien','Suneo','Nobita'],a:0}
+  ]},
+  {id:1,icon:'🕰️',title:'Mission 2 – Früher oder heute?',desc:'',place:'',guide:'Nobita',img:'nobi',questions:[
+    {q:'Was ist richtig?',sub:'Heute ___ Walter schlank.',hint:'<b>heute</b> = hôm nay / hiện nay. Câu nói về hiện tại, hãy chọn dạng phù hợp của <b>sein</b>.',opts:['ist','war','ist gewesen','hatte'],a:0},
+    {q:'Was ist richtig?',sub:'Früher ___ Walter ein bisschen dick.',hint:'<b>früher</b> = trước đây. Hãy chọn dạng quá khứ phù hợp của <b>sein</b>.',opts:['war','ist','ist gewesen','hat'],a:0},
+    {q:'Was ist richtig?',sub:'Heute ___ Walter keinen Bart.',hint:'<b>heute</b> = hiện nay. <b>einen Bart haben</b> = có râu.',opts:['hat','hatte','hat gehabt','war'],a:0},
+    {q:'Was ist richtig?',sub:'Vor acht Jahren ___ Walter einen Bart.',hint:'<b>vor acht Jahren</b> = tám năm trước. <b>einen Bart haben</b> = có râu.',opts:['hatte','hat','hat gehabt','ist'],a:0},
+    {q:'Was ist richtig?',sub:'Als Kind ___ Shizuka zwei Zöpfe.',hint:'<b>als Kind</b> = khi còn nhỏ. <b>Zöpfe</b> = bím tóc. Câu nói về quá khứ.',opts:['hatte','hat','hat gehabt','ist gewesen'],a:0},
+    {q:'Was ist richtig?',sub:'Jetzt ___ Nobita eine Brille.',hint:'<b>jetzt</b> = bây giờ. <b>eine Brille haben</b> = có/đeo kính.',opts:['hat','hatte','hat gehabt','war'],a:0},
+    {q:'Was ist richtig?',sub:'Damals ___ Nobita oft ängstlich.',hint:'<b>damals</b> = hồi đó. <b>ängstlich</b> = nhút nhát / hay sợ.',opts:['war','ist','ist gewesen','hatte'],a:0},
+    {q:'Was ist richtig?',sub:'Heute ___ Nobita weniger ängstlich.',hint:'<b>heute</b> = hiện nay. <b>weniger</b> = ít hơn.',opts:['ist','war','ist gewesen','hat'],a:0},
+    {q:'Was ist richtig?',sub:'Früher ___ wir viel Zeit, heute ___ wir wenig Zeit.',hint:'<b>früher</b> = trước đây; <b>heute</b> = hiện nay. So sánh quá khứ và hiện tại của <b>haben</b>.',opts:['hatten / haben','haben / hatten','haben gehabt / hatten','waren / sind'],a:0},
+    {q:'Was ist richtig?',sub:'Früher ___ Chaien sehr laut, heute ___ er ruhiger.',hint:'<b>früher</b> = trước đây; <b>heute</b> = hiện nay. <b>ruhiger</b> = yên tĩnh hơn / điềm hơn.',opts:['war / ist','ist / war','ist gewesen / war','hatte / hat'],a:0}
+  ]},
+  {id:2,icon:'🔐',title:'Mission 3 – Das Perfekt-Schloss',desc:'Perfekt der untrennbaren Verben',place:'Suneos Haus',guide:'Suneo',img:'suneo',questions:[
+    {q:'erkennen → ?',hint:'Chọn <b>Partizip II</b> của <b>erkennen</b> = nhận ra. Động từ có tiền tố <b>er-</b> không thêm <b>ge-</b>.',opts:['geerkannt','erkannt','erkennen','erkanntet'],a:1},
+    {q:'vergessen → ?',hint:'Chọn <b>Partizip II</b> của <b>vergessen</b> = quên.',opts:['vergessen','gevergessen','vergisst','vergesst'],a:0},
+    {q:'bekommen → ?',hint:'Chọn <b>Partizip II</b> của <b>bekommen</b> = nhận được.',opts:['bekommt','gebekommen','bekommen','bekomment'],a:2},
+    {q:'Was ist richtig?',hint:'Chọn câu Perfekt đúng. <b>die Spur</b> = dấu vết, <b>erkennen</b> = nhận ra.',opts:['Doraemon hat die Spur geerkannt.','Doraemon hat die Spur erkannt.','Doraemon ist die Spur erkannt.','Doraemon hat erkannt die Spur.'],a:1},
+    {q:'Was ist falsch?',hint:'Chọn câu <b>sai</b>. <b>empfangen</b> = đón/tiếp nhận, <b>entdecken</b> = phát hiện, <b>gehören</b> = thuộc về.',opts:['Wir haben den Gast empfangen.','Nobita hat das Foto geerkannt.','Shizuka hat den Fehler entdeckt.','Suneo hat die Musik gehört.'],a:1},
+    {q:'Doraemon hat das Gadget ___.',hint:'Hoàn thành câu Perfekt: Doraemon đã quên bảo bối. <b>vergessen</b> = quên.',opts:['vergessen','vergesst','gevergessen','vergiss'],a:0},
+    {q:'Was ist richtig?',hint:'Chọn đoạn ngắn đúng. <b>eine Spur entdecken</b> = phát hiện dấu vết, <b>den Plan vergessen</b> = quên kế hoạch.',opts:['Suneo hat eine Spur entdeckt. Nobita hat den Plan vergessen.','Suneo ist eine Spur entdeckt. Nobita hat den Plan vergessen.','Suneo hat eine Spur geentdeckt. Nobita ist den Plan vergessen.','Suneo hat entdecken. Nobita hat vergessenen Plan.'],a:0}
+  ]},
+  {id:3,icon:'🧩',title:'Mission 4 – Die letzte Spur',desc:'Gemischte Aufgaben zur letzten Spur',place:'Zeitmaschine',guide:'Chaien',img:'gian',questions:[
+    {q:'Wer hatte zwei Zöpfe?',hint:'Ai đã có hai bím tóc? <b>hatte</b> = đã có, <b>Zöpfe</b> = bím tóc.',opts:['Shizuka','Chaien','Suneo','Doraemon'],a:0},
+    {q:'Was ist richtig?',hint:'Chọn câu đúng. <b>früher</b> = trước đây, <b>klein</b> = nhỏ/thấp.',opts:['Früher war Nobita klein.','Früher hat Nobita klein.','Früher ist Nobita klein gewesen hat.','Früher hatte Nobita klein.'],a:0},
+    {q:'Was ist richtig?',hint:'Chọn câu Perfekt đúng. <b>vergessen</b> = quên. Bảo bối chỉ được tiết lộ sau khi hoàn thành game.',opts:['Doraemon hat das Gadget vergessen.','Doraemon hat das Gadget gevergessen.','Doraemon ist das Gadget vergessen.','Doraemon hat vergessen das Gadget selbst.'],a:0},
+    {q:'Welche Satzfolge ist logisch?',hint:'Chuỗi câu nào hợp lý? <b>zuerst</b> = đầu tiên, <b>Spuren</b> = các dấu vết, <b>gefunden</b> = đã tìm thấy.',opts:['Zuerst haben sie Spuren erkannt. Dann haben sie das Gadget gefunden.','Zuerst sind sie Spuren erkannt. Dann war das Gadget gefunden.','Zuerst hatten sie finden. Dann haben sie erkennen.','Zuerst finden sie gestern die Spur. Dann gehabt sie das Gadget.'],a:0},
+    {q:'Wer hat das Gadget am Ende selbst vergessen?',hint:'Cuối cùng ai là người đã tự quên bảo bối? <b>am Ende</b> = cuối cùng, <b>selbst</b> = chính mình.',opts:['Nobita','Shizuka','Doraemon','Suneo'],a:2},
+    {q:'Was ist richtig?',hint:'Chọn câu kết đúng. <b>gefunden</b> = đã tìm thấy.',opts:['Wir haben das Gadget gefunden!','Wir sind das Gadget gefunden!','Wir hatten das Gadget finden!','Wir gehaben das Gadget gefunden!'],a:0}
+  ]}
+];
+
+let state={
+  mode:'single',
+  score:0,lives:3,mem:0,unlocked:0,done:[false,false,false,false],currentMission:0,qIndex:0,answered:false,
+  playerName:'',
+  team:'A',teamScore:{A:0,B:0},
+  teams:{A:{name:'Team 1',members:[]},B:{name:'Team 2',members:[]}}
+};
+
+const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
+const els={start:$('#startScreen'),map:$('#mapScreen'),game:$('#gameScreen'),top:$('#topbar'),overlay:$('#overlay'),modal:$('#modal'),score:$('#scorePill'),life:$('#lifePill'),mem:$('#memPill'),player:$('#playerPill')};
+
+function showScreen(name){[els.start,els.map,els.game].forEach(x=>x.classList.add('hidden')); if(name==='start'){els.start.classList.remove('hidden');els.top.classList.add('hidden')}else{els.top.classList.remove('hidden');(name==='map'?els.map:els.game).classList.remove('hidden')}}
+function renderMem(){const box=$('#memoryStrip');if(!box)return;box.innerHTML='';for(let i=0;i<missions.length;i++){let d=document.createElement('div');d.className='mem '+(i<state.mem?'got':'');d.textContent=i<state.mem?'✦':'?';box.appendChild(d)}}
+function parseMembers(str){return str.split(',').map(s=>s.trim()).filter(Boolean)}
+function updateHUD(){els.score.textContent='⭐ '+state.score;els.life.textContent=(state.lives? '❤️'.repeat(state.lives):'🖤');els.mem.textContent=`🧩 ${state.mem}/${missions.length}`;
+  if(state.mode==='single')els.player.textContent='👤 '+(state.playerName||'Spieler/in');
+  else {const active=state.teams[state.team].name||('Team '+state.team);els.player.textContent=`🏁 ${active} · ${state.teams.A.name}: ${state.teamScore.A} | ${state.teams.B.name}: ${state.teamScore.B}`}
+  renderMem();}
+function renderMap(){const box=$('#mapNodes');box.innerHTML='';missions.forEach((m,i)=>{let b=document.createElement('button');b.className='node '+(state.done[i]?'done ':'')+(i===state.unlocked&&!state.done[i]?'current':'');b.disabled=i>state.unlocked&&!state.done[i];b.innerHTML=`<span class="badge">${state.done[i]?'✅ Fertig':i>state.unlocked?'🔒 Gesperrt':'▶ Start'}</span><span class="big">${m.icon}</span><h3>${m.title.replace(/Mission \d – /,'')}</h3>`;b.onclick=()=>startMission(i);box.appendChild(b)});updateHUD()}
+function startMission(i){state.currentMission=i;state.qIndex=0;state.answered=false;showScreen('game');const m=missions[i];$('#missionIcon').textContent=m.icon;$('#missionTitle').textContent=m.title;renderQuestion()}
+function renderQuestion(){const m=missions[state.currentMission],q=m.questions[state.qIndex];state.answered=false;$('#feedback').className='feedback';$('#feedback').innerHTML='';$('#nextBtn').classList.add('hidden');$('#qNum').textContent=`${state.qIndex+1}/${m.questions.length}`;$('#qProgress').style.width=`${(state.qIndex/m.questions.length)*100}%`;$('#question').innerHTML=q.q+(q.sub?`<div style="font-size:.62em;margin-top:8px;font-weight:750;color:#4d6d83">${q.sub}</div>`:'');const hint=$('#hint'),hintWrap=$('#hintWrap'),hintBtn=$('#hintToggleBtn');if(q.hint){hint.innerHTML='💡 '+q.hint;hint.classList.add('hidden');hintWrap.classList.remove('hidden');hintBtn.textContent='💡 Hinweis';hintBtn.setAttribute('aria-expanded','false')}else{hint.classList.add('hidden');hintWrap.classList.add('hidden')}const area=$('#answerArea');area.innerHTML='';if(q.type==='picture'){let wrap=document.createElement('div');wrap.className='pictureChoices';q.opts.forEach((o,idx)=>{let b=document.createElement('button');b.className='picChoice';let asset=ASSETS[o[1]];let cls=asset&&asset.cutout?'cutout':'';let vis=asset?`<img class="${cls}" src="${asset.src}" alt="${o[0]}">`:`<div class="ph">${o[1]}</div>`;b.innerHTML=vis+`<div style="padding:7px 2px 2px">${o[0]}</div>`;b.onclick=()=>answer(idx,b,q,wrap);wrap.appendChild(b)});area.appendChild(wrap)}else{let wrap=document.createElement('div');wrap.className='answers';q.opts.forEach((txt,idx)=>{let b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="key">${String.fromCharCode(65+idx)}</span><span>${txt}</span>`;b.onclick=()=>answer(idx,b,q,wrap);wrap.appendChild(b)});area.appendChild(wrap)};updateHUD()}
+function answer(idx,btn,q,wrap){if(state.answered)return;state.answered=true;const correct=idx===q.a;[...wrap.children].forEach((x,i)=>{x.classList.add('disabled');if(i===q.a)x.classList.add('correct')});if(!correct)btn.classList.add('wrong');const fb=$('#feedback');if(correct){state.score+=100;if(state.mode==='teams')state.teamScore[state.team]+=100;fb.className='feedback show ok';fb.innerHTML='✅ <b>Richtig!</b>';beep(660,.09);setTimeout(()=>beep(880,.1),90)}else{state.score=Math.max(0,state.score-20);if(state.mode==='teams')state.teamScore[state.team]=Math.max(0,state.teamScore[state.team]-20);state.lives=Math.max(0,state.lives-1);fb.className='feedback show no';fb.innerHTML='❌ <b>Falsch!</b>';beep(180,.18)}
+ if(state.mode==='teams')state.team=state.team==='A'?'B':'A';updateHUD();$('#nextBtn').classList.remove('hidden');if(state.lives===0)setTimeout(()=>lifeModal(),450)}
+function nextQuestion(){const m=missions[state.currentMission];if(state.lives===0)return;if(state.qIndex<m.questions.length-1){state.qIndex++;renderQuestion()}else completeMission()}
+function completeMission(){const i=state.currentMission;if(!state.done[i]){state.done[i]=true;state.mem=Math.min(missions.length,state.mem+1);state.unlocked=Math.min(missions.length-1,Math.max(state.unlocked,i+1));state.score+=250;if(state.mode==='teams')state.teamScore[state.team]+=250}updateHUD();confetti();if(i===missions.length-1){finalModal()}else{els.overlay.classList.remove('hidden');els.modal.innerHTML=`<div class="huge">🧩✨</div><h2>MISSION GESCHAFFT!</h2><p>Du hast <b>Erinnerungsstück ${i+1}</b> gefunden.<br>Ein neuer Ort ist jetzt freigeschaltet!</p><div class="ctaRow" style="justify-content:center"><button class="btn primary" onclick="closeOverlay();showMap()">ZUR KARTE →</button></div>`}}
+function showMap(){renderMap();showScreen('map')}
+function lifeModal(){els.overlay.classList.remove('hidden');els.modal.innerHTML=`<div class="huge">😵</div><h2>Keine ❤️ mehr!</h2><p>Doraemon hilft dir. Du kannst mit 3 neuen Herzen weiterspielen.</p><div class="ctaRow" style="justify-content:center"><button class="btn warn" onclick="revive()">🔋 WEITERSPIELEN</button></div>`}
+function revive(){state.lives=3;closeOverlay();updateHUD()}
+function getHonorHTML(){
+  if(state.mode==='single'){
+    return `<div class="honorCard"><h4>🏅 Herzlichen Glückwunsch!</h4><div><b>${escapeHtml(state.playerName||'Spieler/in')}</b></div><div style="margin-top:6px">Du hast alle Missionen geschafft und die Zeitdecke gefunden!</div></div>`;
+  }
+  const a=state.teamScore.A,b=state.teamScore.B;
+  const winner=a===b?null:(a>b?'A':'B');
+  const one=(key)=>`<div class="honorCard"><h4>${winner===key?'👑 ':'🏁 '}${escapeHtml(state.teams[key].name)}</h4><div><b>Punkte:</b> ${state.teamScore[key]}</div><div style="margin-top:8px"><b>Mitglieder:</b><br>${escapeHtml((state.teams[key].members.join(', ')||'Nicht eingetragen'))}</div></div>`;
+  const title=winner?`<p><b>🏆 Gewinnerteam:</b> ${escapeHtml(state.teams[winner].name)}</p>`:`<p><b>🤝 Unentschieden!</b></p>`;
+  return title+`<div class="honorWrap">${one('A')}${one('B')}</div>`;
+}
+function finalModal(){els.overlay.classList.remove('hidden');els.modal.innerHTML=`<div class="huge">🎉</div><h2>DIE ZEITDECKE IST GEFUNDEN!</h2><img class="blanketArt" src="${BLANKET_SVG}" alt="Zeitdecke"><p><b>Nobita:</b> „Doraemon! Du hast die Zeitdecke selbst vergessen!“<br><br><b>Doraemon:</b> „Stimmt! Endlich haben wir sie gefunden.“</p><div class="clue" style="text-align:center"><b>🇩🇪 Doraemon hat die Zeitdecke selbst vergessen.</b></div><p style="font-weight:950;font-size:22px">⭐ Gesamtpunktzahl: ${state.score}</p>${getHonorHTML()}<div class="ctaRow" style="justify-content:center"><button class="btn good" onclick="restart()">↻ NOCH EINMAL</button><button class="btn secondary" onclick="closeOverlay();showMap()">🗺️ ZUR KARTE</button></div>`;confetti(55)}
+function resetState(){state.score=0;state.lives=3;state.mem=0;state.unlocked=0;state.done=[false,false,false,false];state.currentMission=0;state.qIndex=0;state.team='A';state.teamScore={A:0,B:0};state.answered=false;updateHUD()}
+function restart(){closeOverlay();resetState();showMap()}
+function closeOverlay(){els.overlay.classList.add('hidden')}
+function how(){els.overlay.classList.remove('hidden');els.modal.innerHTML=`<div class="huge">🎮</div><h2>Spielregeln</h2><div class="clues"><div class="clue"><b>1.</b> Wähle eine freigeschaltete Mission auf der Karte.</div><div class="clue"><b>2.</b> Wähle die richtige Antwort und sammle Punkte.</div><div class="clue"><b>3.</b> Richtig: +100⭐ · Falsch: -20⭐ und 1❤️ weniger.</div><div class="clue"><b>4.</b> Schließe jede Mission ab und erhalte 1 Erinnerungsstück 🧩.</div><div class="clue"><b>5.</b> Sammle alle 4 Erinnerungsstücke und finde das Gadget!</div></div><button class="btn primary" onclick="closeOverlay()">LOS GEHT’S!</button>`}
+function confetti(n=32){const cs=['#0b89db','#ee3d47','#ffd53d','#25ad70','#7458d8','#ff9d3b'];for(let i=0;i<n;i++){let e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%cs.length];e.style.animationDelay=(Math.random()*.45)+'s';e.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(e);setTimeout(()=>e.remove(),2300)}}
+let audioCtx;function beep(freq=440,dur=.08){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.05,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
+function readSetup(){state.mode=document.querySelector('#modeSwitch button.active').dataset.mode;state.playerName=$('#singleName').value.trim();state.teams.A.name=$('#teamAName').value.trim()||'Team 1';state.teams.B.name=$('#teamBName').value.trim()||'Team 2';state.teams.A.members=parseMembers($('#teamAMembers').value.trim());state.teams.B.members=parseMembers($('#teamBMembers').value.trim());
+  if(state.mode==='single' && !state.playerName){alert('Bitte gib deinen Namen ein.'); return false}
+  if(state.mode==='teams' && (!state.teams.A.members.length || !state.teams.B.members.length)){alert('Bitte trage die Mitglieder beider Teams ein.');return false}
+  return true;
+}
+function updateSetupPanels(){const mode=document.querySelector('#modeSwitch button.active').dataset.mode;$('#singlePanel').classList.toggle('hidden',mode!=='single');$('#teamsPanel').classList.toggle('hidden',mode!=='teams')}
+
+$('#hintToggleBtn').onclick=()=>{const hint=$('#hint'),btn=$('#hintToggleBtn');const isHidden=hint.classList.contains('hidden');if(isHidden){hint.classList.remove('hidden');btn.textContent='💡 Hinweis';btn.setAttribute('aria-expanded','true')}else{hint.classList.add('hidden');btn.textContent='💡 Hinweis';btn.setAttribute('aria-expanded','false')}};
+$$('#modeSwitch button').forEach(b=>b.onclick=()=>{$$('#modeSwitch button').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateSetupPanels()});
+$('#startBtn').onclick=()=>{if(!readSetup())return;resetState();showMap()};
+$('#howBtn').onclick=how;
+$('#nextBtn').onclick=nextQuestion; $('#homeBtn').onclick=()=>showMap(); $('#resetBtn').onclick=()=>{if(confirm('Neu starten?'))restart()};
+els.overlay.onclick=e=>{if(e.target===els.overlay)closeOverlay()};
+window.closeOverlay=closeOverlay; window.showMap=showMap; window.revive=revive; window.restart=restart;
+updateSetupPanels(); updateHUD();
+</script>
+</body>
+</html>
